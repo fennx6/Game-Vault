@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-ember-25: #fffcf7;
+    --color-ember-50: #fff7ed;
+    --color-ember-100: #ffedd5;
+    --color-ember-300: #fdba74;
+    --color-ember-500: #f97316;
+    --color-ember-700: #c2410c;
+    --color-ember-900: #7c2d12;
+    --color-skyline-100: #d7eef7;
+    --color-skyline-300: #86c8df;
+    --color-skyline-500: #2a7ea0;
+    --color-ink-950: #172033;
+    --color-ink-800: #243047;
+    --color-ink-600: #4a5872;
+    --color-ink-500: #66748c;
+    --color-sand-100: #f6efe4;
+    --color-sand-200: #eadfce;
+    --color-sand-300: #d6c7b3;
+    --color-mint-200: #b9f3e4;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply min-h-screen bg-[radial-gradient(circle_at_top,_rgba(249,115,22,0.18),_transparent_30%),linear-gradient(135deg,_#fffaf2_0%,_#f7efe2_45%,_#eef6f3_100%)] text-ink-950;
+    }
+
+    ::selection {
+        background: rgba(249, 115, 22, 0.2);
+    }
+
+    input,
+    select,
+    textarea {
+        @apply placeholder:text-ink-500;
+    }
+}
+
+@layer components {
+    .glass-panel {
+        @apply rounded-[2rem] border border-white/65 bg-white/72 shadow-[0_24px_80px_-32px_rgba(23,32,51,0.28)] backdrop-blur-xl;
+    }
+
+    .soft-card {
+        @apply rounded-[1.5rem] border border-white/70 bg-white/80 shadow-[0_18px_50px_-30px_rgba(23,32,51,0.3)] backdrop-blur;
+    }
+
+    .button-primary {
+        @apply inline-flex items-center justify-center rounded-full bg-ink-950 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-ink-950/15 transition duration-200 hover:-translate-y-0.5 hover:bg-ember-500;
+    }
+
+    .button-secondary {
+        @apply inline-flex items-center justify-center rounded-full border border-ink-800/15 bg-white/80 px-5 py-3 text-sm font-semibold text-ink-800 transition duration-200 hover:-translate-y-0.5 hover:border-ink-800 hover:bg-ink-800 hover:text-white;
+    }
+
+    .input-field {
+        @apply w-full rounded-2xl border border-sand-200 bg-white/85 px-4 py-3.5 text-sm text-ink-950 shadow-sm outline-none transition duration-200 focus:border-ember-300 focus:bg-white focus:shadow-[0_0_0_4px_rgba(249,115,22,0.12)];
+    }
+}
